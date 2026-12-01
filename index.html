@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEUMIM | The Gentle Balance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;800;900&family=Noto+Serif+KR:wght@300&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== 상단바 ===== -->
+  <header class="gnb" id="gnb">
+    <div class="gnb__inner">
+      <a href="#top" class="gnb__logo" data-scroll-top>SEUMIM</a>
+      <nav class="gnb__menu" aria-label="주요 메뉴">
+        <a href="#top" data-scroll-top>Home</a>
+        <a href="#" aria-disabled="true">Shop</a>
+        <a href="#" aria-disabled="true">Care</a>
+        <a href="#" aria-disabled="true">About US</a>
+      </nav>
+      <div class="gnb__util">
+        <a href="#" aria-label="검색"><img src="images/icon-search.svg" alt="" width="20" height="20" /></a>
+        <a href="#" aria-label="로그인"><img src="images/icon-login.svg" alt="" width="20" height="20" /></a>
+        <a href="#" aria-label="마이페이지"><img src="images/icon-mypage.svg" alt="" width="20" height="20" /></a>
+        <a href="#" aria-label="장바구니" class="gnb__cart"><img src="images/icon-cart.svg" alt="" width="20" height="20" /><span>1</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== 1. 히어로 ===== -->
+    <section class="hero">
+      <div class="hero__bg"><img src="images/hero.png" alt="" /></div>
+      <div class="hero__title">
+        <p class="hero__brand">SEUMIM</p>
+        <p class="hero__slogan">The Gentle Balance</p>
+      </div>
+      <p class="hero__sub">Even on a busy day, a gentle balance that puts me first</p>
+      <p class="hero__caption">SEUMIM · ALIGNMENT KIT / 0.1mm COREWEAR</p>
+    </section>
+
+    <!-- ===== 2. Our Journey & Purpose ===== -->
+    <section class="journey">
+      <div class="journey__bg"><img src="images/journey.png" alt="" /></div>
+      <p class="eyebrow eyebrow--light journey__eyebrow"><i></i>Our Journey &amp; Purpose<i></i></p>
+      <h2 class="journey__title"><span class="light">우리가 걸어온 길,</span><br />그리고 스밈이 존재하는 이유</h2>
+      <ol class="journey__list">
+        <li data-reveal>
+          <span class="journey__num">01</span>
+          <h3>억지 조임이 아닌 자연스러운 지지</h3>
+          <p>몸을 묶어두지 않고 가볍게 밀착되어, 일상의 자연스러운 호흡과 움직임을 온전히 지킵니다.</p>
+        </li>
+        <li data-reveal>
+          <span class="journey__num">02</span>
+          <h3>스스로 균형을 찾는 정밀한 탄성</h3>
+          <p>짓누르는 압박 대신 인체 곡선을 받쳐주어, 몸 스스로가 편안하고 바른 자리를 기억하게 돕습니다.</p>
+        </li>
+        <li data-reveal>
+          <span class="journey__num">03</span>
+          <h3>치열한 일상 속에 스며드는 바른 쉼</h3>
+          <p>퇴근 후 무언가를 강요하지 않고, 당신이 일하는 그 자리에서 자연스러운 균형과 쉼을 완성합니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 3. 기술 (대각선 이미지 · 오른쪽 텍스트) ===== -->
+    <section class="diag diag--tech" data-diag>
+      <div class="diag__texture"><img src="images/dark-texture.jpg" alt="" /></div>
+      <img class="diag__outline" src="images/tightness-outline.svg" alt="" width="1627" height="1252" />
+      <div class="diag__photo"><div class="diag__photo-inner"><img src="images/tightness.png" alt="밧줄로 묶인 돌과 느슨하게 풀린 밧줄" /></div></div>
+      <p class="diag__eyebrow">0.1MM ELASTIC COREWEAR</p>
+      <p class="diag__lead">억지로 묶어두지 않고</p>
+      <h2 class="diag__title">몸이 스스로 균형을<br />찾게 하는 기술</h2>
+    </section>
+
+    <!-- ===== 4. 스며들도록 (왼쪽 텍스트 · 대각선 이미지) ===== -->
+    <section class="diag diag--blend" data-diag>
+      <div class="diag__texture"><img src="images/dark-texture.jpg" alt="" /></div>
+      <img class="diag__outline" src="images/gentle-outline.svg" alt="" width="1494" height="1252" />
+      <div class="diag__photo"><img src="images/gentle.png" alt="물 위에 균형 있게 쌓인 돌" /></div>
+      <p class="diag__eyebrow">0.1MM ELASTIC COREWEAR</p>
+      <h2 class="diag__title">일상의 작은 움직임마다<br />자연스레 스며들도록</h2>
+    </section>
+
+    <!-- ===== 5. 04 Daily Relief (스크롤 고정 · 이미지 확대) ===== -->
+    <section class="relief" id="relief">
+      <div class="relief__stage">
+        <div class="relief__head">
+          <img class="relief__line relief__line--l" src="images/relief-line-left.svg" alt="" width="618.5" height="1.5" />
+          <img class="relief__line relief__line--r" src="images/relief-line-right.svg" alt="" width="618.5" height="1.5" />
+          <p class="relief__eyebrow">04 · Daily Relief</p>
+          <p class="relief__lead">억지로 묶어두지 않고</p>
+          <h2 class="relief__title">몸이 스스로 균형을 찾게 하는 기술</h2>
+        </div>
+        <div class="relief__media"><img src="images/daily-relief.png" alt="세 가지 색상의 스밈 에어셀 벨트" /></div>
+        <p class="relief__caption">갈비뼈를 짓누르던 강제 압박 대신 유연한 센서 섬유와 지렛대 복원 공학</p>
+      </div>
+    </section>
+
+    <!-- ===== 6. 3대 시그니처 마스터피스 ===== -->
+    <section class="signature">
+      <div class="signature__bg"><img src="images/signature-bg.png" alt="" /></div>
+      <img class="signature__line" src="images/signature-line.svg" alt="" width="1628" height="1.5" />
+      <p class="signature__eyebrow">Featured Masterpieces Top 3</p>
+      <h2 class="signature__title">3대 시그니처 마스터피스</h2>
+      <!-- 제품 클릭 → 상세페이지 : 각 article 의 data-href 에 주소를 넣으면 이미지·패널·링크 모두 그 주소로 연결 (비어 있으면 이동 없음) -->
+
+      <article class="product product--01" data-reveal data-href="">
+        <div class="product__media">
+          <img class="product__img" src="images/product-spine.png" alt="척추 정렬 조끼" />
+          <p class="product__num">01</p><img class="product__line" src="images/product-line.svg" alt="" width="50" height="1" />
+          <p class="product__en">Spinal Alignment</p>
+        </div>
+        <div class="product__panel"></div>
+        <h3 class="product__name">상체 밸런스</h3>
+        <a href="#" class="product__link">제품 자세히 보기 →</a>
+      </article>
+      <article class="product product--02" data-reveal data-href="">
+        <div class="product__media">
+          <img class="product__img" src="images/product-neck.png" alt="넥 &amp; 숄더 밴드" />
+          <p class="product__num">02</p><img class="product__line" src="images/product-line.svg" alt="" width="50" height="1" />
+          <p class="product__en">Neck and Shoulder Alignment</p>
+        </div>
+        <div class="product__panel"></div>
+        <h3 class="product__name">목 &amp; 어깨 교정</h3>
+        <a href="#" class="product__link">제품 자세히 보기 →</a>
+      </article>
+      <article class="product product--03" data-reveal data-href="">
+        <div class="product__media">
+          <img class="product__img" src="images/product-pelvic.png" alt="에어셀 벨트" />
+          <p class="product__num">03</p><img class="product__line" src="images/product-line.svg" alt="" width="50" height="1" />
+          <p class="product__en">Pelvic Alignment</p>
+        </div>
+        <div class="product__panel"></div>
+        <h3 class="product__name">골반 서포트</h3>
+        <a href="#" class="product__link">제품 자세히 보기 →</a>
+      </article>
+    </section>
+
+    <!-- ===== 7. USER TEST (스크롤 고정 · 카드 쌓기) ===== -->
+    <section class="trial" id="trial">
+      <div class="trial__stage">
+       <div class="trial__group">
+        <div class="trial__head">
+          <img class="trial__line" src="images/trial-label-line.svg" alt="" width="1628" height="1.5" />
+          <p class="trial__eyebrow">04 · Daily Relief · 가상 사용자 실착 검증</p>
+          <h2 class="trial__title">하루 종일 일하는 당신의 몸이,<br />스스로 쉴 수 있는 자리를 기억하도록</h2>
+        </div>
+
+        <div class="trial__cards">
+          <!-- 01 : 사진 왼쪽 / 패널 오른쪽 -->
+          <article class="tcard tcard--band" data-from="left">
+            <div class="tcard__part tcard__part--photo">
+              <img class="tcard__shape tcard__band-tint" src="images/band-rect-left.svg" alt="" width="1263.15" height="700" />
+              <div class="tcard__photo"><img src="images/test-monitor.png" alt="모니터 앞에서 기지개를 켜는 직장인" /></div>
+            </div>
+            <div class="tcard__part tcard__part--panel">
+              <img class="tcard__shape tcard__band-panel" src="images/band-rect-right.svg" alt="" width="1263.15" height="700" />
+              <div class="tcard__text">
+                <p class="tcard__label">USER TEST 01</p>
+                <h3 class="tcard__title">모니터 앞의 긴장</h3>
+                <p class="tcard__meta">데스크 업무자 10명 · 14일 · 하루 평균 6.4시간 착용</p>
+                <p class="tcard__stat">6.8 → 4.3</p>
+                <p class="tcard__stat-label">업무 종료 후피로도</p>
+                <img class="tcard__rule" src="images/trial-line-dark.svg" alt="" width="67" height="1.5" />
+                <p class="tcard__product">넥 &amp; 숄더 밴드 착용</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 : 패널 왼쪽 / 사진 오른쪽 -->
+          <article class="tcard tcard--vest" data-from="right">
+            <div class="tcard__part tcard__part--photo">
+              <div class="tcard__photo"><img src="images/test-shirt.png" alt="셔츠 차림으로 출근하는 직장인" /></div>
+            </div>
+            <div class="tcard__part tcard__part--panel">
+              <img class="tcard__shape tcard__vest-panel" src="images/vest-rect.svg" alt="" width="1263.8" height="700" />
+              <div class="tcard__text tcard__text--light">
+                <p class="tcard__label">USER TEST 03</p>
+                <h3 class="tcard__title">출근길 셔츠 속</h3>
+                <p class="tcard__meta">셔츠·블라우스 착용자 10명 · 평일 하루 평균 8.1시간 착용</p>
+                <p class="tcard__stat">1 / 10</p>
+                <p class="tcard__stat-label">제품을 인지한 동료</p>
+                <img class="tcard__rule" src="images/trial-line-light.svg" alt="" width="67" height="1.5" />
+                <p class="tcard__product">척추 정렬 조끼 착용</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 : 사진 왼쪽 / 패널 오른쪽 -->
+          <article class="tcard tcard--belt" data-from="left">
+            <div class="tcard__part tcard__part--photo">
+              <div class="tcard__photo"><img src="images/test-sitting.png" alt="사무실 책상에 오래 앉아 일하는 직장인" /></div>
+            </div>
+            <div class="tcard__part tcard__part--panel">
+              <img class="tcard__shape tcard__belt-panel" src="images/belt-rect.svg" alt="" width="1263.15" height="700" />
+              <img class="tcard__shape tcard__belt-bottom" src="images/belt-rect-bottom.svg" alt="" width="1261" height="199" />
+              <div class="tcard__text">
+                <p class="tcard__label">USER TEST 02</p>
+                <h3 class="tcard__title">오랜 좌식과 골반</h3>
+                <p class="tcard__meta tcard__meta--light">하루 6시간 이상 착석 사용자 10명 - 10월간 업무 중 착용</p>
+                <p class="tcard__stat">6.2 → 3.7회</p>
+                <p class="tcard__stat-label">다리 꼬는 횟수 (평균)</p>
+                <img class="tcard__rule" src="images/trial-line-dark.svg" alt="" width="67" height="1.5" />
+                <p class="tcard__product">에어셀 벨트 착용</p>
+              </div>
+            </div>
+          </article>
+        </div>
+       </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. CARE THAT FITS YOUR DAY (텍스트 리빌) ===== -->
+    <section class="care" data-text-reveal>
+      <div class="care__bg"><img src="images/care.png" alt="" /></div>
+      <p class="care__eyebrow"><span class="reveal-line"><span>Personal Care Journey</span></span></p>
+      <p class="care__display">
+        <span class="reveal-line"><span>CARE THAT</span></span>
+        <span class="reveal-line"><span>FITS YOUR DAY</span></span>
+      </p>
+      <h2 class="care__title">
+        <span class="reveal-line"><span>내 하루를 고르면,</span></span>
+        <span class="reveal-line"><span>맞는 케어가 이어집니다</span></span>
+      </h2>
+      <p class="care__desc"><span class="reveal-line"><span>간단한 작업 환경 선택부터 맞춤 제품, AI 측정과 전문가 상담까지 한 흐름으로</span></span></p>
+    </section>
+
+    <!-- ===== 9. STEP 01 : 지치는 순간 선택 → 위쪽 이미지·추천 조합 교체 ===== -->
+    <section class="step1" id="step1">
+      <p class="step1__eyebrow">STEP 01 / WORK STYLE</p>
+      <h2 class="step1__title">하루 중 몸이 가장 지치는<br />순간은 언제인가요?</h2>
+
+      <div class="step1__view" id="momentView" aria-live="polite">
+        <div class="step1__photo">
+          <img class="is-active" src="images/moment-monitor.png" alt="모니터 앞에서 일하는 직장인" data-moment="monitor" />
+          <img src="images/moment-driving.png" alt="장거리 운전 중인 차 안" data-moment="driving" />
+          <img src="images/moment-standing.png" alt="통로를 걷는 직장인 뒷모습" data-moment="standing" />
+          <img src="images/moment-precision.png" alt="햇살이 드는 작업대 위의 도자기와 도구" data-moment="precision" />
+        </div>
+        <div class="recommend">
+          <div class="recommend__bg"><img src="images/recommend-bg.png" alt="" /></div>
+          <div class="recommend__body">
+            <p class="recommend__for" data-field="for">모니터 근무 직장인 추천 조합 2종</p>
+            <p class="recommend__set" data-field="set">0.1mm 심리스 넥 &amp; 숄더 밴드 + 척추 정렬 조끼</p>
+            <p class="recommend__desc" data-field="desc">키보드 타건 시 발생하는 전방 두부 쏠림 하중을 승모근 뒤쪽으로 빠르게 분산</p>
+          </div>
+          <a href="#" class="recommend__link">추천 제품 보기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. 지치는 순간 (클릭 요소) ===== -->
+    <section class="moments">
+      <div class="moments__texture"><img src="images/moments-texture.png" alt="" /></div>
+
+      <button type="button" class="moment moment--driving" data-select="driving" aria-controls="momentView">
+        <span class="moment__img"><img src="images/moment-driving.png" alt="" /></span>
+        <span class="moment__en">Long-Distance<br />Driving</span>
+        <span class="moment__desc">장시간 운전과 출장으로 허리가 뻐근해지고 나도 모르게 다리를 꼬게 되는 순간</span>
+        <span class="moment__tags">골반 불균형 · 요추 굴곡 · 자세 비대칭</span>
+        <span class="moment__link">추천 제품 보기 →</span>
+      </button>
+
+      <button type="button" class="moment moment--standing" data-select="standing" aria-controls="momentView">
+        <span class="moment__img"><img src="images/moment-standing.png" alt="" /></span>
+        <span class="moment__en">Standing<br />for a long time</span>
+        <span class="moment__desc">오래 서 있거나 이동이 많은 날,<br />허리와 골반이 뻐근하고<br />몸의 균형이 흐트러짐을 느끼는 순간</span>
+        <span class="moment__tags">허리 통증 · 골반 불균형 · 하체 피로</span>
+        <span class="moment__link">추천 제품 보기 →</span>
+      </button>
+
+      <button type="button" class="moment moment--precision" data-select="precision" aria-controls="momentView">
+        <span class="moment__en">Precision Work</span>
+        <span class="moment__desc">손끝에 집중해 작업을 이어가다,<br />어느새 손목과 어깨가 무겁게 느껴지는 순간</span>
+        <span class="moment__tags">손목 과부하 · 승모근 긴장 · 경추 부담</span>
+        <span class="moment__img"><img src="images/moment-precision.png" alt="" /></span>
+        <span class="moment__link">추천 제품 보기 →</span>
+      </button>
+    </section>
+
+    <!-- ===== 11. STEP 02 ===== -->
+    <section class="step2">
+      <p class="step2__eyebrow">STEP 02 / YOUR CARE</p>
+      <h2 class="step2__title">추천 조합에서 내 몸에 필요한 라인으로 더 깊게</h2>
+      <p class="step2__desc">대표 제품을 중심으로 어깨·척추·골반까지 이어지는 15종의 파생 솔루션을 비교할 수 있습니다.</p>
+      <a href="#" class="step2__link">15종 전 상품 비교하기 →</a>
+    </section>
+
+    <!-- ===== 12. STEP 03 ===== -->
+    <section class="step3">
+      <div class="step3__head" data-reveal>
+        <p class="step3__eyebrow">Step 03 / Deeper Care</p>
+        <h2 class="step3__title">내 몸을 이해하는 두 가지 방법</h2>
+        <p class="step3__desc">집에서 간편하게, 또는 전문가와 함께하는 자세 케어</p>
+      </div>
+
+      <div class="method method--ai">
+        <p class="method__label" data-reveal>ONLINE&nbsp;&nbsp;/&nbsp;&nbsp;AI POSTURE ANALYSIS</p>
+        <h3 class="method__title" data-reveal>AI 자세 진단</h3>
+        <div class="method__img" data-reveal><img src="images/care-ai.png" alt="자세 분석 화면이 띄워진 태블릿" /></div>
+        <div class="method__panel" data-reveal>
+          <ol>
+            <li><span>01</span><span>사진 촬영</span></li>
+            <li><span>02</span><span>AI 자세 분석 &amp; 진단</span></li>
+            <li><span>03</span><span>진단 결과 확인</span></li>
+          </ol>
+          <a href="#" class="method__btn">자세 측정 진행하기</a>
+        </div>
+      </div>
+
+      <div class="method method--offline">
+        <p class="method__label" data-reveal>OFFLINE&nbsp;&nbsp;/&nbsp;&nbsp;PERSONAL WELLNESS</p>
+        <h3 class="method__title" data-reveal>1:1 교정 운동 지도</h3>
+        <div class="method__img" data-reveal><img src="images/care-offline.jpg" alt="교정 운동 기구가 놓인 밝은 스튜디오" /></div>
+        <div class="method__panel" data-reveal>
+          <ol>
+            <li><span>01</span><span>자세 상태 확인</span></li>
+            <li><span>02</span><span>1 : 1 개인 상담</span></li>
+            <li><span>03</span><span>맞춤 교정 운동 지도</span></li>
+          </ol>
+          <a href="#" class="method__btn">가까운 센터 알아보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 13. FAQ ===== -->
+    <section class="faq">
+      <div class="faq__bg"><img src="images/faq-bg.png" alt="" /></div>
+      <p class="eyebrow eyebrow--light faq__eyebrow"><i></i>Frequently Asked Questions<i></i></p>
+      <h2 class="faq__title">자주 묻는 질문</h2>
+      <div class="faq__list">
+        <div class="faq__item is-open">
+          <button type="button" class="faq__q" aria-expanded="true">Q. 30일 무료 시착은 정말 결제금액이 0원인가요?<span aria-hidden="true">↓</span></button>
+          <div class="faq__a"><p>네, 맞습니다. 신청 시 결제되는 금액은 0원이며, 30일 동안 일상과 직장에서 충분히 입어보신 후 만족스러우실 때 구매를 결정하시면 됩니다.</p></div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">Q. 사이즈가 맞지 않으면 어떻게 하나요?<span aria-hidden="true">↓</span></button>
+          <div class="faq__a"><p>30일 기간 내라면 왕복 배송비 전액 무료로 원하시는 사이즈로 100% 무료 맞교환해 드립니다.</p></div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">Q. 세탁기에 넣고 돌려도 센서가 고장 나지 않나요?<span aria-hidden="true">↓</span></button>
+          <div class="faq__a"><p>스밈의 0.1mm 전도성 센서 섬유는 완전 방수 실링 처리되어 일반 세탁망에 넣어 세탁기에 돌려도 괜찮습니다.</p></div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">Q. 셔츠나 정장 안에 입어도 티가 안 나나요?<span aria-hidden="true">↓</span></button>
+          <div class="faq__a"><p>0.1mm 초슬림 무봉제 심리스 편직 기술로 제작되어 얇은 흰 셔츠 안에 착용해도 99.8% 티가 나지 않습니다.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 : 항목 모두 링크. 아직 연결할 페이지가 없어 href="#" (클릭해도 이동 없음) — 주소가 생기면 href 만 바꾸면 됨 ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <p class="footer__logo"><a href="#top" data-scroll-top>SEUMIM <small>0.1mm</small></a></p>
+          <p><a href="#">스밈(SEUMIM)은 0.1mm 무봉제 전도성 센서 섬유 기술을 바탕으로 일상 속에 바른 균형을 설계하는 하이엔드 테크 웰니스 플랫폼입니다.</a></p>
+        </div>
+        <div class="footer__col">
+          <h3><a href="#">제품 라인업 (15)</a></h3>
+          <ul><li><a href="#">어깨·경추 케어 라인 (5)</a></li><li><a href="#">척추·허리 케어 라인 (5)</a></li><li><a href="#">골반·하체 케어 라인 (5)</a></li></ul>
+        </div>
+        <div class="footer__col footer__col--line">
+          <h3><a href="#">고객 신뢰 센터</a></h3>
+          <ul><li><a href="#">30일 무료 시착 정책</a></li><li><a href="#">1초 스마트 사이즈 가이드</a></li><li><a href="#">전국 12개 웰니스 센터</a></li><li><a href="#">브랜드 스토리 (Our Story)</a></li></ul>
+        </div>
+        <div class="footer__col footer__col--line">
+          <h3><a href="#">CS 고객센터</a></h3>
+          <p class="footer__tel"><a href="tel:1588-9240">1588-9240</a></p>
+          <ul class="footer__hours"><li><a href="#">평일 09:30 ~ 18:30 (점심 12:30 ~ 13:30)</a></li><li><a href="#">주말 및 공휴일 1:1 카카오톡 상담 운영</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><a href="#">© 2026 SEUMIM Inc. All rights reserved. 30일 안심 무료 맞교환/반품 100% 보장.</a></p>
+        <p class="footer__links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">사업자정보확인</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
