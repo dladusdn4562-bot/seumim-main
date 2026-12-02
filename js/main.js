@@ -5,10 +5,16 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  /* ---------- 단위 : 디자인 1px = 화면 폭 / 1920 (스크롤바 제외) ---------- */
+  /* ---------- 단위 (스크롤바 제외)
+     uf : 배경용, 화면 폭 / 1920
+     u  : 요소용, uf × --k (css :root 의 --k 로 안쪽 요소 크기 조절) ---------- */
   let u = 1;
+  let uf = 1;
+  const K = parseFloat(getComputedStyle(root).getPropertyValue('--k')) || 1;
   const setUnit = () => {
-    u = root.clientWidth / 1920;
+    uf = root.clientWidth / 1920;
+    u = uf * K;
+    root.style.setProperty('--uf', uf + 'px');
     root.style.setProperty('--u', u + 'px');
   };
   setUnit();
@@ -21,7 +27,7 @@
     const cardsBox = document.querySelector('.trial__cards');
     if (!head || !cardsBox || reduce) return;
     const vh = window.innerHeight;
-    const GNB = 80 * u, CARDS = 700 * u, HEAD = 234 * u;
+    const GNB = 56 * u, CARDS = 700 * uf, HEAD = 234 * u; // 카드는 화면 가득(uf)
     let gap = 56 * u, margin = 30 * u, scale = 1;
     let over = GNB + margin * 2 + HEAD + gap + CARDS - vh; // 넘치는 높이
     const take = (cur, min) => { const d = Math.min(Math.max(over, 0), cur - min); over -= d; return cur - d; };
@@ -84,6 +90,17 @@
     return run > 0 ? clamp(-r.top / run) : 1;
   };
 
+  /* ---------- 0.1MM ELASTIC COREWEAR : 두 번째 카드가 아래에서 올라와 첫 카드를 덮음 ---------- */
+  const diagstack = document.getElementById('diagstack');
+  const diagCards = diagstack ? [...diagstack.querySelectorAll('.diag')] : [];
+  const updateDiag = (p) => {
+    if (!diagstack || reduce) return;
+    // 처음 15% 는 첫 카드를 보여주고, 15~85% 동안 두 번째 카드가 덮음
+    const t = ease(clamp((p - 0.15) / 0.7));
+    diagCards[1].style.setProperty('--t', t.toFixed(4));
+    diagCards[0].style.setProperty('--d', t.toFixed(4));
+  };
+
   /* ---------- 04 Daily Relief : 작은 이미지가 올라오며 화면을 채움 ---------- */
   const relief = document.getElementById('relief');
   const reliefMedia = relief && relief.querySelector('.relief__media');
@@ -128,14 +145,14 @@
   /* ---------- 스크롤 루프 ----------
      고정 섹션 진행도는 스크롤을 바로 따라가지 않고 살짝 늦게 따라감 (FOLLOW : 프레임당 따라가는 비율, 작을수록 더 늦음) */
   const FOLLOW = 0.14;
-  const cur = { relief: 0, trial: 0 };
+  const cur = { diag: 0, relief: 0, trial: 0 };
   let ticking = false;
   let first = true;
   const frame = () => {
     ticking = false;
-    gnb.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - gnb.offsetHeight);
+    gnb.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - 80 * u); // 기준은 원래 높이(80) 고정 : 얇아지며 깜빡이지 않게
     let moving = false;
-    [['relief', relief, updateRelief], ['trial', trial, updateTrial]].forEach(([key, sec, update]) => {
+    [['diag', diagstack, updateDiag], ['relief', relief, updateRelief], ['trial', trial, updateTrial]].forEach(([key, sec, update]) => {
       if (!sec) return;
       const target = progressOf(sec);
       const diff = target - cur[key];
