@@ -47,6 +47,15 @@
   /* ---------- 상단바 ---------- */
   const gnb = document.getElementById('gnb');
   const hero = document.querySelector('.hero');
+  /* 히어로 텍스트 : 폰트와 배경 이미지가 준비된 뒤 등장 (늦어져도 1.5초 뒤엔 시작) */
+  if (hero) {
+    let ready = false;
+    const start = () => { if (ready) return; ready = true; requestAnimationFrame(() => hero.classList.add('is-ready')); };
+    const heroImg = hero.querySelector('.hero__bg img');
+    const imgLoaded = !heroImg || heroImg.complete ? Promise.resolve() : new Promise((r) => { heroImg.addEventListener('load', r); heroImg.addEventListener('error', r); });
+    Promise.all([document.fonts ? document.fonts.ready : null, imgLoaded]).then(start);
+    setTimeout(start, 1500);
+  }
   document.querySelectorAll('[data-scroll-top]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
@@ -90,15 +99,18 @@
     return run > 0 ? clamp(-r.top / run) : 1;
   };
 
-  /* ---------- 0.1MM ELASTIC COREWEAR : 두 번째 카드가 아래에서 올라와 첫 카드를 덮음 ---------- */
+  /* ---------- 0.1MM ELASTIC COREWEAR : 대각선 마스크 리빌 — 첫 카드는 왼쪽 아래에서, 두 번째 카드는 오른쪽 아래에서 열리며 덮음 ---------- */
   const diagstack = document.getElementById('diagstack');
   const diagCards = diagstack ? [...diagstack.querySelectorAll('.diag')] : [];
   const updateDiag = (p) => {
     if (!diagstack || reduce) return;
-    // 처음 15% 는 첫 카드를 보여주고, 15~85% 동안 두 번째 카드가 덮음
-    const t = ease(clamp((p - 0.15) / 0.7));
-    diagCards[1].style.setProperty('--t', t.toFixed(4));
+    const smooth = (x) => x * x * (3 - 2 * x); // 천천히 시작해 천천히 끝남
+    // 0~35% : 첫 카드 마스크가 열림 / 35~50% : 잠시 머묾 / 50~95% : 두 번째 카드 마스크가 열리며 덮음
+    const a = smooth(clamp(p / 0.35));
+    const t = smooth(clamp((p - 0.5) / 0.45));
+    diagCards[0].style.setProperty('--a', a.toFixed(4));
     diagCards[0].style.setProperty('--d', t.toFixed(4));
+    diagCards[1].style.setProperty('--t', t.toFixed(4));
   };
 
   /* ---------- 04 Daily Relief : 작은 이미지가 올라오며 화면을 채움 ---------- */
@@ -124,7 +136,8 @@
     s.width = lerp(boxW, vw, grow) + 'px';
     s.height = lerp(boxH, vh, grow) + 'px';
     reliefHead.style.opacity = String(1 - smooth(clamp((p - 0.25) / 0.4)));
-    relief.style.setProperty('--cap', String(smooth(clamp((p - 0.76) / 0.18))));
+    // 문구(이미지 상자 안)는 이미지가 올라오는 동안 함께 서서히 나타나, 화면이 다 차기 전에 또렷해짐
+    relief.style.setProperty('--cap', String(smooth(clamp((p - 0.12) / 0.4))));
   };
 
   /* ---------- USER TEST : 카드가 하나씩 위에 덮으며 쌓임 ---------- */
