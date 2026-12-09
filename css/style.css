@@ -211,14 +211,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   flex-direction: column;
   gap: calc(29 * var(--u));
   font-family: var(--play);
-  font-weight: 600;
-  line-height: calc(121 * var(--u));
+  font-weight: 500;
+  line-height: calc(108 * var(--u));
   letter-spacing: calc(-5.5368 * var(--u));
   text-align: center;
   white-space: nowrap;
 }
-.hero__brand { font-size: calc(123.039 * var(--u)); }
-.hero__slogan { font-size: calc(100 * var(--u)); }
+.hero__brand { font-size: calc(110 * var(--u)); }
+.hero__slogan { font-size: calc(90 * var(--u)); }
 .hero__sub {
   left: calc(489 * var(--u)); top: calc(594 * var(--u));
   font-family: var(--play);
@@ -265,9 +265,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 0; right: 0; top: calc(285 * var(--u));
   text-align: center;
   font-family: var(--paper);
-  font-weight: 500;
-  font-size: calc(58 * var(--u));
-  line-height: calc(77.72 * var(--u));
+  font-weight: 400;
+  font-size: calc(50 * var(--u));
+  line-height: calc(67 * var(--u));
   letter-spacing: calc(2 * var(--u));
 }
 .journey__title .light { font-weight: 300; }
@@ -395,13 +395,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   text-align: center;
   font-family: var(--paper);
   font-weight: 300;
-  font-size: calc(52 * var(--u));
+  font-size: calc(44 * var(--u));
   line-height: 1.3;
 }
 .diag__title {
   font-family: var(--paper);
-  font-weight: 500;
-  font-size: calc(64 * var(--u));
+  font-weight: 400;
+  font-size: calc(54 * var(--u));
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -484,12 +484,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .relief__lead, .relief__title {
   left: 0; right: 0;
   text-align: center;
-  font-weight: 500;
+  font-weight: 400;
   color: #353331;
   line-height: 1.3;
 }
-.relief__lead { top: calc(181 * var(--u)); font-size: calc(52 * var(--u)); }
-.relief__title { top: calc(273 * var(--u)); font-size: calc(72 * var(--u)); }
+.relief__lead { top: calc(181 * var(--u)); font-size: calc(44 * var(--u)); }
+.relief__title { top: calc(263 * var(--u)); font-size: calc(60 * var(--u)); }
 /* 디자인 크기(1130×1412)로 아래에서 올라와 → 화면 가득 (위치·크기는 main.js) */
 .relief__media {
   position: absolute;
@@ -568,8 +568,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: calc(35 * var(--u)); right: 0; top: calc(140 * var(--u));
   text-align: center;
   font-family: var(--paper);
-  font-weight: 500;
-  font-size: calc(80 * var(--u));
+  font-weight: 400;
+  font-size: calc(66 * var(--u));
   line-height: 1.25;
   letter-spacing: calc(2 * var(--u));
 }
@@ -588,7 +588,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     translate 1.2s var(--ease) calc(var(--delay, 0s) + .12s),
     scale 1.2s var(--ease);
 }
-.signature .product:is(:hover, :focus-within) { scale: calc(var(--base) * var(--grow)); z-index: 1; }
+/* 기본 : 가운데(02) 제품이 커져 있음 → 다른 제품에 마우스를 올리면 02 는 작아지고 올린 제품이 커짐 */
+.signature .product:is(:hover, :focus-within),
+.signature .product--02 { scale: calc(var(--base) * var(--grow)); z-index: 1; }
+.signature:has(.product:not(.product--02):is(:hover, :focus-within)) .product--02 { scale: var(--base); z-index: 0; }
 .product > *, .product__media > * { position: absolute; }
 /* 마우스 인식 : 카드 전체가 아니라 제품 이미지 · 아래 패널 위에서만 */
 .product { pointer-events: none; }
@@ -601,7 +604,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* 아래 패널 · 글자 : 세 제품 모두 같은 값 */
 /* 평소엔 연하게, 마우스 올라간 제품만 더 하얗게 */
 .product__panel { top: calc(578 * var(--u)); height: calc(125 * var(--u)); opacity: .5; transition: opacity 1.2s var(--ease); }
-.product:is(:hover, :focus-within) .product__panel { opacity: .95; }
+.product:is(:hover, :focus-within) .product__panel,
+.product--02 .product__panel { opacity: .95; }
+.signature:has(.product:not(.product--02):is(:hover, :focus-within)) .product--02 .product__panel { opacity: .5; }
 .product__name { left: calc(34 * var(--u)); top: calc(626 * var(--u)); font-size: calc(24 * var(--u)); color: #4a331a; line-height: 1.2; white-space: nowrap; }
 .product__link { left: calc(264 * var(--u)); top: calc(620 * var(--u)); font-size: calc(16 * var(--u)); }
 .product__link { font-family: var(--pre); color: #3a3125; border-bottom-color: #573f1f; }
@@ -684,9 +689,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: calc(-1 * var(--u)); right: 0; top: calc(62 * var(--u));
   text-align: center;
   font-family: var(--paper);
-  font-size: calc(66 * var(--u));
+  font-size: calc(56 * var(--u));
   line-height: 1.3;
-  letter-spacing: calc(1.76 * var(--u));
+  letter-spacing: calc(1.5 * var(--u));
   color: #fff;
 }
 /* 카드는 화면 끝까지 붙는 그림이라 배경 단위(--uf) 그대로 */
@@ -772,7 +777,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tcard__text { opacity: min(calc(1 - var(--d) * 3), calc((var(--t) - .6) * 2.5)); }
 .tcard__text > * { position: absolute; left: 0; line-height: 1.2; white-space: nowrap; }
 .tcard__label { top: calc(154 * var(--u)); font-weight: 600; font-size: calc(15 * var(--u)); letter-spacing: calc(.92 * var(--u)); color: #000; }
-.tcard__title { top: calc(207 * var(--u)); font-weight: 500; font-size: calc(64 * var(--u)); }
+.tcard__title { top: calc(212 * var(--u)); font-weight: 400; font-size: calc(56 * var(--u)); }
 .tcard__meta { top: calc(289.6 * var(--u)); font-size: calc(24 * var(--u)); color: #787878; }
 .tcard__meta--light { font-weight: 300; color: #666; }
 .tcard__stat { top: calc(386.9 * var(--u)); font-weight: 700; font-size: calc(48 * var(--u)); color: #454138; }
@@ -812,16 +817,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .care__display {
   top: calc(378 * var(--u));
   font-family: var(--play);
-  font-weight: 600;
-  font-size: calc(136 * var(--u));
+  font-weight: 500;
+  font-size: calc(116 * var(--u));
   line-height: 1.2;
   color: rgba(255, 255, 255, .65);
   white-space: nowrap;
 }
 .care__title {
   top: calc(759 * var(--u));
-  font-weight: 500;
-  font-size: calc(48 * var(--u));
+  font-weight: 400;
+  font-size: calc(42 * var(--u));
   line-height: 1.2;
   letter-spacing: calc(2 * var(--u));
   color: rgba(255, 255, 255, .8);
@@ -844,7 +849,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .step1__title {
   top: calc(120 * var(--u));
   font-family: var(--paper);
-  font-size: calc(70 * var(--u));
+  font-weight: 400;
+  font-size: calc(60 * var(--u));
   line-height: 1.3;
   color: #4a4242;
 }
@@ -924,8 +930,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .moment__en {
   font-family: var(--play);
-  font-weight: 600;
-  font-size: calc(136 * var(--u));
+  font-weight: 500;
+  font-size: calc(116 * var(--u));
   line-height: 1.2;
   opacity: .7;
   white-space: nowrap;
@@ -977,7 +983,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .step2 .frame > * { position: absolute; }
 .step2__eyebrow { left: calc(241 * var(--u)); top: calc(102 * var(--u)); font-weight: 500; font-size: calc(16 * var(--u)); line-height: 1.4; }
-.step2__title { left: calc(239 * var(--u)); top: calc(174 * var(--u)); font-weight: 600; font-size: calc(55 * var(--u)); line-height: calc(75.9 * var(--u)); letter-spacing: calc(2 * var(--u)); }
+.step2__title { left: calc(239 * var(--u)); top: calc(174 * var(--u)); font-weight: 500; font-size: calc(48 * var(--u)); line-height: calc(66 * var(--u)); letter-spacing: calc(2 * var(--u)); }
 .step2__desc { left: calc(241 * var(--u)); top: calc(258 * var(--u)); font-weight: 500; font-size: calc(24 * var(--u)); line-height: 1.4; }
 .step2__link { left: calc(1518 * var(--u)); top: calc(284.86 * var(--u)); font-size: calc(24 * var(--u)); }
 
@@ -1002,12 +1008,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   text-align: center;
 }
 .step3__eyebrow { text-transform: uppercase; font-weight: 500; font-size: calc(14 * var(--u)); line-height: 1.4; letter-spacing: calc(2.2 * var(--u)); color: rgba(36, 29, 27, .6); }
-.step3__title { font-family: var(--paper); font-size: calc(75 * var(--u)); line-height: 1.2; letter-spacing: calc(5 * var(--u)); white-space: nowrap; }
+.step3__title { font-family: var(--paper); font-weight: 300; font-size: calc(64 * var(--u)); line-height: 1.2; letter-spacing: calc(4 * var(--u)); white-space: nowrap; }
 .step3__desc { font-family: var(--paper); font-weight: 300; font-size: calc(30 * var(--u)); line-height: 1.3; color: #766f6b; }
 
 .method > * { position: absolute; }
 .method__label { font-family: var(--paper); font-weight: 300; font-size: calc(15 * var(--u)); line-height: 1.4; white-space: nowrap; }
-.method__title { font-family: var(--paper); font-weight: 500; font-size: calc(48 * var(--u)); line-height: 1; color: #1f1d1b; }
+.method__title { font-family: var(--paper); font-weight: 400; font-size: calc(42 * var(--u)); line-height: 1; color: #1f1d1b; }
 .method__img { width: calc(911 * var(--u)); overflow: hidden; }
 .method__img img { position: absolute; top: 0; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
 .method__img:hover img { scale: 1.04; }
@@ -1087,8 +1093,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 0; right: 0; top: calc(247 * var(--u));
   text-align: center;
   font-family: var(--paper);
-  font-size: calc(60 * var(--u));
-  line-height: calc(62 * var(--u));
+  font-weight: 300;
+  font-size: calc(52 * var(--u));
+  line-height: calc(54 * var(--u));
   letter-spacing: calc(1.6 * var(--u));
 }
 .faq__list {
