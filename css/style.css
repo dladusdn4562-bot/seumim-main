@@ -1228,3 +1228,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .trial__cards { position: relative; top: 0; height: auto; display: grid; gap: calc(40 * var(--u)); }
   .tcard { position: relative; height: calc(700 * var(--u)); visibility: visible; --t: 1 !important; --d: 0 !important; }
 }
+
+/* =========================================================
+   페이지 이동 전환 : 메인 ↔ Shop 이 부드럽게 겹치며 바뀜 (두 사이트 css 에 같은 내용이 있어야 작동)
+   - 지원하지 않는 브라우저에서는 평소처럼 바로 이동
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .gnb { view-transition-name: gnb; } /* 상단바는 제자리에서 색만 바뀜 */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: 1.4s; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+}
