@@ -857,6 +857,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* 사진 + 추천 카드 : 화면 가로 전체. 사진은 디자인 원본 비율(1920:902 ≈ 2.13:1) 유지 */
 .step1__view { position: absolute; left: 0; top: calc(340 * var(--u)); width: 100%; }
 .step1__photo { position: relative; height: calc(902 * var(--uf)); overflow: hidden; background: #b9aa9c; }
+/* 스크롤에 따라 사진이 천천히 물러남 (--z : js 에서 1.08 → 1). 장면 전환용 img scale 과 겹치지 않게 감싼 상자에 적용 */
+.step1__zoom { position: absolute; inset: 0; scale: var(--z, 1); }
 .step1__photo img {
   position: absolute;
   inset: 0;
@@ -872,9 +874,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .recommend__bg { inset: 0; }
 .recommend__bg img { left: -1.48%; top: 0; width: 101.48%; height: 100%; opacity: .5; }
 .recommend__bg::after { background: rgba(120, 105, 92, .52); }
-.recommend__body { position: absolute; inset: 0; font-family: var(--paper); transition: opacity .35s, translate .35s; }
-.recommend__body.is-changing { opacity: 0; translate: 0 calc(12 * var(--u)); }
+.recommend__body { position: absolute; inset: 0; font-family: var(--paper); }
 .recommend__body > p { position: absolute; left: calc(224 * var(--u)); line-height: 1.3; white-space: nowrap; }
+/* 추천 문구 : 대상 → 조합 → 설명 순서로 등장. 장면을 바꿀 때도 같은 순서 */
+.recommend__body > p { transition: opacity .7s var(--ease) var(--delay, 0s), translate .7s var(--ease) var(--delay, 0s); }
+.recommend__body > .recommend__set { --delay: .1s; }
+.recommend__body > .recommend__desc { --delay: .2s; }
+.recommend__body:not(.is-visible) > p, .recommend__body.is-changing > p { opacity: 0; translate: 0 calc(12 * var(--u)); }
+.recommend__body.is-changing > p { transition-duration: .35s; transition-delay: 0s; }
 .recommend__for { top: calc(80 * var(--u)); font-weight: 500; font-size: calc(24 * var(--u)); }
 .recommend__body > .recommend__set { top: calc(132 * var(--u)); font-size: calc(34 * var(--u)); line-height: 1.1; }
 .recommend__desc { top: calc(190 * var(--u)); font-weight: 300; font-size: calc(17 * var(--u)); }
@@ -885,7 +892,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    ========================================================= */
 .moments {
   position: relative;
-  height: calc(3570 * var(--u)); /* 장면당 한 화면(1190) × 3 */
+  height: calc(3921 * var(--u)); /* 장면당 한 화면(1190) × 3 + 정밀 사진 원본 높이 복원분 351 */
   overflow: hidden;
   background: #fff;
   color: #fff;
@@ -912,7 +919,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   top: 0;
   height: 100%;
   object-fit: cover;
-  transition: scale 1s var(--ease);
+  transition: scale 1.8s var(--ease);
 }
 .moment__img::after {
   content: '';
@@ -921,12 +928,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: rgba(131, 112, 96, .1);
   transition: background-color .5s;
 }
-.moment:hover .moment__img img, .moment:focus-visible .moment__img img { scale: 1.05; }
+.moment:hover .moment__img img, .moment:focus-visible .moment__img img { scale: 1.05; transition-duration: 1s; }
 .moment:hover .moment__img::after { background: rgba(131, 112, 96, 0); }
 .moment:focus-visible .moment__img { outline: calc(3 * var(--u)) solid #fff; outline-offset: calc(6 * var(--u)); }
 /* 장면 자리 바꿈 : 칸 내용이 잠깐 사라졌다가 새 장면으로 나타남 */
-.moment > span { transition: opacity .45s var(--ease), translate .45s var(--ease), letter-spacing .4s var(--ease); }
-.moment.is-swapping > span { opacity: 0 !important; translate: 0 calc(20 * var(--u)); }
+.moment > span { transition: opacity .9s var(--ease) var(--delay, 0s), translate .9s var(--ease) var(--delay, 0s), letter-spacing .4s var(--ease); }
+/* 등장 : 사진 → 영문 → 설명 → 태그 → 링크 순서. 사진은 살짝 확대된 상태에서 물러남 */
+.moment > .moment__en { --delay: .15s; }
+.moment > .moment__desc { --delay: .3s; }
+.moment > .moment__tags { --delay: .42s; }
+.moment > .moment__link { --delay: .54s; }
+/* 정밀 자리는 글자가 사진보다 위에 있어서 글자 먼저 */
+.moment--precision > .moment__en { --delay: 0s; }
+.moment--precision > .moment__desc { --delay: .15s; }
+.moment--precision > .moment__tags { --delay: .27s; }
+.moment--precision > .moment__img { --delay: .35s; }
+.moment:not(.is-visible) > span, .moment.is-swapping > span { opacity: 0 !important; translate: 0 calc(20 * var(--u)); }
+.moment:not(.is-visible) > .moment__img, .moment.is-swapping > .moment__img { translate: 0 0; }
+.moment:not(.is-visible) .moment__img img, .moment.is-swapping .moment__img img { scale: 1.08; }
+.moment.is-swapping > span { transition-duration: .45s; transition-delay: 0s; }
+/* 고를 수 있다는 신호 : 올려둔 칸의 영문 제목이 또렷해짐 */
+.moment.is-visible:hover > .moment__en, .moment.is-visible:focus-visible > .moment__en { opacity: 1; transition-duration: .4s; transition-delay: 0s; }
 
 .moment__en {
   font-family: var(--play);
@@ -967,7 +989,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .moment--precision .moment__en { left: 0; right: 0; top: calc(2459 * var(--u)); text-align: center; }
 .moment--precision .moment__desc { left: 0; right: 0; top: calc(2655 * var(--u)); text-align: center; }
 .moment--precision .moment__tags { left: 0; right: 0; top: calc(2791 * var(--u)); text-align: center; }
-.moment--precision .moment__img { left: calc(150.5 * var(--u)); top: calc(2871 * var(--u)); width: calc(1619 * var(--u)); height: calc(620 * var(--u)); /* 한 화면에 들어오게 971 → 620 */ }
+.moment--precision .moment__img { left: calc(151 * var(--u)); top: calc(2871 * var(--u)); width: calc(1619 * var(--u)); height: calc(971 * var(--u)); /* Figma 원본 1619×971 */ }
 .moment--precision .moment__img img { left: 0; width: 100%; }
 .moment--precision .moment__link { left: calc(876 * var(--u)); top: calc(2902 * var(--u)); }
 

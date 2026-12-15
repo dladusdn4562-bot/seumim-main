@@ -76,19 +76,23 @@
     sec.querySelectorAll('.reveal-line > span').forEach((s, i) => s.style.setProperty('--delay', 0.15 + i * 0.2 + 's'))
   );
 
-  const revealTargets = document.querySelectorAll('[data-reveal], [data-diag], [data-text-reveal]');
+  const revealTargets = document.querySelectorAll('[data-reveal], [data-diag], [data-text-reveal], .recommend__body');
+  // 지치는 순간 칸 : 버튼 자체는 크기가 없어서 안의 사진·영문 제목이 보일 때 버튼에 is-visible 을 붙임
+  const momentParts = document.querySelectorAll('.moment__img, .moment__en');
   if (reduce || !('IntersectionObserver' in window)) {
     revealTargets.forEach((el) => el.classList.add('is-visible'));
+    momentParts.forEach((el) => el.closest('.moment').classList.add('is-visible'));
   } else {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        en.target.classList.add('is-visible');
+        (en.target.closest('.moment') || en.target).classList.add('is-visible');
         io.unobserve(en.target);
       }),
       { rootMargin: '0px 0px -20% 0px', threshold: 0 }
     );
     revealTargets.forEach((el) => io.observe(el));
+    momentParts.forEach((el) => io.observe(el));
   }
 
   /* 고정 섹션 진행도 : 섹션 윗변이 화면 위에 닿을 때 0, 고정이 풀릴 때 1 */
@@ -155,19 +159,30 @@
     });
   };
 
+  /* ---------- STEP 01 사진 : 화면을 지나는 동안 1.08 → 1 로 천천히 물러남 ---------- */
+  const stepPhoto = document.querySelector('.step1__photo');
+  const photoProgress = (el) => {
+    const r = el.getBoundingClientRect();
+    return clamp((window.innerHeight - r.top) / (window.innerHeight + r.height));
+  };
+  const updatePhoto = (p) => {
+    if (reduce) return;
+    stepPhoto.style.setProperty('--z', (1.08 - 0.08 * p).toFixed(4));
+  };
+
   /* ---------- 스크롤 루프 ----------
      고정 섹션 진행도는 스크롤을 바로 따라가지 않고 살짝 늦게 따라감 (FOLLOW : 프레임당 따라가는 비율, 작을수록 더 늦음) */
   const FOLLOW = 0.14;
-  const cur = { diag: 0, relief: 0, trial: 0 };
+  const cur = { diag: 0, relief: 0, trial: 0, photo: 0 };
   let ticking = false;
   let first = true;
   const frame = () => {
     ticking = false;
     gnb.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - 80 * u); // 기준은 원래 높이(80) 고정 : 얇아지며 깜빡이지 않게
     let moving = false;
-    [['diag', diagstack, updateDiag], ['relief', relief, updateRelief], ['trial', trial, updateTrial]].forEach(([key, sec, update]) => {
+    [['diag', diagstack, updateDiag], ['relief', relief, updateRelief], ['trial', trial, updateTrial], ['photo', stepPhoto, updatePhoto, photoProgress]].forEach(([key, sec, update, progress = progressOf]) => {
       if (!sec) return;
-      const target = progressOf(sec);
+      const target = progress(sec);
       const diff = target - cur[key];
       cur[key] = first || Math.abs(diff) < 0.0005 ? target : cur[key] + diff * FOLLOW;
       if (cur[key] !== target) moving = true;
@@ -275,7 +290,7 @@
   // 위쪽 큰 이미지 · 추천 조합 교체
   const showTop = (key) => {
     const data = MOMENTS[key];
-    current = key;
+    body.classList.add('is-visible');
     photos.forEach((img) => img.classList.toggle('is-active', img.dataset.moment === key));
     const fill = () => body.querySelectorAll('[data-field]').forEach((el) => { el.textContent = data[el.dataset.field]; });
     clearTimeout(swapTimer);
@@ -284,13 +299,31 @@
     swapTimer = setTimeout(() => { fill(); body.classList.remove('is-changing'); }, 350);
   };
 
+  // 위쪽으로 스크롤한 뒤, 도착하면 done 실행 (중간에 멈춰도 1.5초 뒤엔 실행)
+  let arriveId = 0;
+  const scrollToView = (done) => {
+    const id = ++arriveId; // 이동 중에 다른 장면을 고르면 이전 것은 취소
+    const y = window.scrollY;
+    // 추천 카드 아랫변을 화면 아래에 맞춰 사진과 추천 문구가 함께 보이게. 화면이 더 높으면 섹션 맨 위
+    const top = Math.round(Math.max(step1.getBoundingClientRect().top + y, view.getBoundingClientRect().bottom + y - window.innerHeight));
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    if (reduce) { done(); return; }
+    const started = performance.now();
+    const check = () => {
+      if (id !== arriveId) return;
+      if (Math.abs(window.scrollY - top) < 2 || performance.now() - started > 1500) done();
+      else requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  };
+
   // 클릭한 장면은 위로 올라가고, 위에 있던 장면이 클릭한 칸으로 들어옴
   const selectMoment = (btn) => {
     const key = btn.dataset.select;
     if (!MOMENTS[key] || key === current) return;
     const prev = current;
-    window.scrollTo({ top: step1.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' });
-    showTop(key);
+    current = key;
+    scrollToView(() => showTop(key));
     if (reduce) { fillSlot(btn, prev); return; }
     btn.classList.add('is-swapping');
     setTimeout(() => { fillSlot(btn, prev); btn.classList.remove('is-swapping'); }, 450);
