@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- 페이지 전환 켜기 : css 파일보다 먼저 읽혀야 빨리 눌러도 전환이 안 끊김 (속도·모양은 css/style.css 맨 아래) -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SEUMIM | The Gentle Balance</title>
 
@@ -12,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css" />
 
   <!-- Shop 링크에 마우스를 올리면 미리 준비해 두어 이동할 때 빈 화면이 안 보이게 -->
+  <link rel="prefetch" as="image" href="https://dladusdn4562-bot.github.io/seumim-sub/images/shop-hero.png" />
   <script type="speculationrules">
   { "prerender": [{ "where": { "href_matches": "/seumim-sub/*" }, "eagerness": "moderate" }] }
   </script>
